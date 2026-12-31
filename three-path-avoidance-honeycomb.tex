@@ -1,0 +1,1628 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,array,longtable,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title[Mutual avoidance on the honeycomb lattice]{Separated boundary ports and mutual avoidance
+on the honeycomb lattice}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{60K35, 82B41}
+\keywords{Self-avoiding walk, honeycomb lattice, mutual avoidance,
+transfer matrix}
+
+\begin{document}
+
+\begin{abstract}
+Consider three independent self-avoiding paths joining prescribed
+pairs of boundary vertices in a finite induced honeycomb domain.
+Give each visited vertex weight $(2+\sqrt2)^{-1/2}$.
+We show that the probability of mutual avoidance divided by the
+product of the three pairwise avoidance probabilities can approach
+any number in $[0,\infty]$, even when the minimum distance between
+the six boundary vertices tends to infinity.
+Whenever both exterior paths avoid the middle path, they
+avoid one another. The construction uses a nonempty channel
+of width three and two chambers whose widths tend to infinity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Duminil-Copin and Smirnov~\cite[Theorem~1]{DCS} proved that
+the connective constant for self-avoiding walks on the honeycomb
+lattice is $\sqrt{2+\sqrt 2}$. We give each visited vertex the
+reciprocal of this constant. For paths with fixed endpoints, counting
+vertices instead of steps contributes one common factor to the weights
+and leaves the probability law unchanged. The connective constant
+describes the growth of single-walk counts. It does not specify how
+three avoidance events depend on one another. We study that dependence
+in finite domains with prescribed boundary vertices. In the continuum,
+Kozdron and Lawler~\cite{KL} constructed the measure on several mutually
+avoiding SLE paths with prescribed boundary points. The domains here are
+discrete and narrow, and no scaling limit is taken.
+
+\phantomsection\label{def:lattice}
+Let $\mathcal H$ be the \hyperlink{nt-lattice}{honeycomb lattice}
+with vertices $(i,k)\in\mathbb Z^2$.
+Here $i$ is the column, $k$ is the row and $e$ is the
+\hyperlink{nt-coordinates}{parity sign} in the neighbor rule
+\[
+ (i,k-1),\qquad (i,k+1),\qquad (i+e,k-e),
+ \qquad e=(-1)^{k+1}.
+\]
+\phantomsection\label{def:embedding}
+For each band index $j\in\mathbb Z$ we use the
+\hyperlink{nt-embedding}{unit-edge embedding}
+\begin{align*}
+ E_i^j=(i,2j)
+   &\longmapsto
+   \left(\sqrt3(i+j/2),\,3j/2\right),\\
+ O_i^j=(i,2j+1)
+   &\longmapsto
+   \left(\sqrt3(i+(j+1)/2),\,3j/2+1/2\right).
+\end{align*}
+The symbols $E_i^j$ and $O_i^j$ designate vertices in the two
+rows of band $j$.
+
+\phantomsection\label{def:domain}
+A \hyperlink{nt-domain}{domain} $G$ is a finite connected induced subgraph of
+$\mathcal H$ for which the graph induced by the omitted lattice
+vertices has no finite connected component.
+\phantomsection\label{def:port}
+A \hyperlink{nt-port}{boundary port} is a retained vertex with an incident edge
+leading to an omitted vertex on the exterior.
+We shall use ports with exposed vertical edges on the bottom
+and top rows.
+
+\phantomsection\label{def:ports}
+Let $b_0,b_1,b_2$ be three \hyperlink{nt-ports}{bottom ports}
+and $d_0,d_1,d_2$
+three top ports, in increasing horizontal order on their
+respective rows.
+\par\begin{samepage}
+For $i\in\{0,1,2\}$ let \phantomsection\label{def:paths}$\gamma_i$ be a
+\hyperlink{nt-paths}{simple path} from $b_i$ to $d_i$.
+Write $|\gamma_i|$ for its number of vertices.
+\par\end{samepage}
+\phantomsection\label{def:weights}
+Put
+\[
+ x=(2+\sqrt2)^{-1/2},\qquad t=x^2,\qquad u=x^3.
+\]
+Here $x$ is the \hyperlink{nt-weights}{vertex weight} and
+$t^2=x^4$. The paths are sampled independently, each with
+probability proportional to $x^{|\gamma_i|}$.
+
+\phantomsection\label{def:masses}
+For every \hyperlink{nt-masses}{nonempty subset} $I$ of
+$\{0,1,2\}$ define
+\[
+ Z_I=
+ \sum_{\substack{(\gamma_i)_{i\in I}\\
+                  \text{pairwise vertex-disjoint}}}
+       x^{\sum_{i\in I}|\gamma_i|}.
+\]
+\phantomsection\label{def:subscripts}
+We list the elements of $I$ in increasing order in the
+\hyperlink{nt-subscripts}{subscript}. Thus $Z_i$ denotes one of
+$Z_0,Z_1,Z_2$, $Z_{ij}$ with $i<j$ denotes one of
+$Z_{01},Z_{02},Z_{12}$, and $Z_{012}$ is the three-path mass.
+\phantomsection\label{def:probabilities}
+When all seven masses are positive, independence gives the
+\hyperlink{nt-probabilities}{pairwise avoidance probabilities}
+$p_{ij}$ and the mutual avoidance probability $T$ as
+\[
+ p_{ij}=\frac{Z_{ij}}{Z_iZ_j},
+ \qquad
+ T=\frac{Z_{012}}{Z_0Z_1Z_2}.
+\]
+Consequently the \hyperlink{nt-quotient}{avoidance quotient} is
+\begin{equation}\label{eq:quotient}
+ Y=\frac{T}{p_{01}p_{02}p_{12}}
+  =\frac{Z_{012}Z_0Z_1Z_2}{Z_{01}Z_{02}Z_{12}}.
+\end{equation}
+
+\phantomsection\label{def:separator}
+We say that the middle pairing \hyperlink{nt-separator}{separates}
+the exterior pairings
+if, for every simple path from $b_1$ to $d_1$, any two paths
+from $b_0$ to $d_0$ and from $b_2$ to $d_2$ which each avoid
+the middle path are vertex-disjoint from each other.
+
+\phantomsection\label{def:spacing}
+The horizontal distance between consecutive vertices of a row
+is $\sqrt3$. We call this distance one \hyperlink{nt-pitch}{row pitch}.
+
+Figure~\ref{fig:domain} shows the shape of the domains in the theorem.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.36cm]
+ % chambers: 4 bands each of width 9, channel: + - + -
+ \draw[thin] (0,0)--(8.5,0)--(10.5,4)--(1.5,4)--cycle;
+ \draw[thin] (5,4)--(6,6)--(5.5,8)--(6.5,10)--(6,12)
+   (7,4)--(8,6)--(7.5,8)--(8.5,10)--(8,12);
+ \draw[thin] (3,12)--(11.5,12)--(13.5,16)--(4.5,16)--cycle;
+ \foreach \x in {2,4,6} \fill (\x+.25,0) circle (2pt);
+ \foreach \x in {7,9,11} \fill (\x+.25,16) circle (2pt);
+ \node[below,font=\small] at (2.25,-.1) {$b_0$};
+ \node[below,font=\small] at (4.25,-.1) {$b_1$};
+ \node[below,font=\small] at (6.25,-.1) {$b_2$};
+ \node[above,font=\small] at (7.25,16.1) {$d_0$};
+ \node[above,font=\small] at (9.25,16.1) {$d_1$};
+ \node[above,font=\small] at (11.25,16.1) {$d_2$};
+ \node[right,font=\small] at (11,2) {lower chamber, $2L$ bands};
+ \node[right,font=\small] at (9.2,8) {channel of width three, $H$ bands};
+ \node[right,font=\small] at (14,14) {upper chamber, $2L$ bands};
+\end{tikzpicture}
+\caption{Two chambers joined by a channel three columns wide. The channel
+leans to the right in a positive band and to the left in a negative
+band.}
+\label{fig:domain}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $y\in[0,\infty]$ and let $(L_s)_{s\ge1}$ be any
+\hyperlink{nt-spacing}{sequence of integer spacings}
+with $L_s\ge2$ and $L_s\to\infty$.
+There are domains $G_s$ with six boundary ports as above for
+which the following assertions hold.
+\begin{enumerate}
+\item Consecutive ports on each of the two endpoint rows are
+      $L_s$ row pitches apart. Each outermost port is at least
+      $L_s$ row pitches from the nearer end of its row.
+\item The minimum Euclidean distance between distinct ports
+      tends to infinity.
+\item The middle pairing separates the exterior pairings.
+\item All seven masses are positive and $Y\to y$.
+\end{enumerate}
+\end{theorem}
+
+In particular, a lower bound on the absolute distances between
+ports cannot give a universal finite upper bound or a universal
+positive lower bound for $Y$ in this class of domains.
+
+The domains used below have nonempty passages of width three.
+Their endpoint spacings may be small compared with their
+diameters. The theorem makes no assertion about a sequence
+approximating a fixed regular marked domain.
+
+\section{Bands and the channel}\label{sec:bands}
+
+\phantomsection\label{def:band}
+Within band $j$ the vertices are ordered along a
+\hyperlink{nt-band}{zigzag line}
+as
+\[
+ \cdots,E_i^j,O_i^j,E_{i+1}^j,O_{i+1}^j,\cdots .
+\]
+Consecutive vertices of this line are adjacent.
+The only edges between successive bands join $O_i^j$ to
+$E_i^{j+1}$.
+
+\phantomsection\label{def:orientations}
+For a band of width three let $h$ be the leftmost column
+of its even row, which occupies $h,h+1,h+2$.
+In a \hyperlink{nt-orientations}{positive band}, denoted by $+$,
+retain the same columns
+in the odd row.
+In a negative band, denoted by $-$, retain columns
+$h-1,h,h+1$ in the odd row.
+The next even row occupies the columns of the preceding
+odd row.
+Number the three positions within each row by $0,1,2$ from
+left to right.
+
+\phantomsection\label{def:word}
+For an integer $H\ge1$, a \hyperlink{nt-word}{word} $w$ of
+length $H$ in the symbols $+,-$ specifies a channel of $H$ bands.
+Retain every induced lattice edge.
+Every band is a single interval of its zigzag line.
+A negative band is the reflection of a positive band in
+relative row positions.
+
+\phantomsection\label{def:pin}
+For the transfer calculation we cut the three vertical edges
+between successive channel bands or at a chamber interface.
+A used edge at a cut is called an \hyperlink{nt-pin}{occupied pin}.
+At an endpoint row a prescribed terminal has the same role
+as an occupied pin.
+
+\begin{lemma}\label{lem:states}
+\phantomsection\label{def:cut}
+Consider the restriction below a three-edge cut of a family
+of $a$ pairwise vertex-disjoint prescribed through paths,
+where $1\le a\le3$, and let $k$ denote the number of occupied pins.
+Every resulting \hyperlink{nt-cut}{connectivity state} belongs
+to the following list.
+For two paths the list consists of the occupied pairs $01,02,12$.
+For three paths there is one state.
+For one path the list consists of the three singleton
+positions and two states with all three pins occupied.
+In the latter states the source is connected respectively
+to position $0$ or position $2$, and the remaining two pins
+are connected to each other in the processed part.
+\end{lemma}
+
+\begin{proof}
+Cut a complete family of paths at the interface.
+Every selected source is connected to a distinct occupied
+pin in the portion below the cut.
+Every further component of that portion joins two pins.
+No component can be a closed curve or join two sources.
+
+Counting the $k$ occupied pins gives
+\[
+ a\le k\le3,\qquad k\equiv a\pmod2.
+\]
+This gives the assertions for two and three paths.
+For one path there can be one or three occupied pins.
+If there are three, an arc joining positions $0$ and $2$
+would separate position $1$ from the source below the cut.
+Planarity therefore excludes attachment of the source to
+the middle pin.
+
+The order of the source attachments is preserved because
+two disjoint arcs cannot cross.
+The classification allows repeated crossings of a cut by
+one path. It does not require every listed state to occur
+for every choice of terminals on a bare channel.
+\end{proof}
+
+\phantomsection\label{def:transfers}
+For $a$ paths divide the weight contributed by each channel
+band by $t^a$. In the \hyperlink{nt-normalization}{normalized transfer},
+rows describe incoming states and columns describe outgoing states.
+Use the order $01,02,12$ for two paths and the order
+$0,1,2$ followed by the two three-pin states of
+Lemma~\ref{lem:states} for one path.
+
+Figure~\ref{fig:bands} shows the two kinds of band.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+ \draw (0,0)--(.5,.5)--(1,0)--(1.5,.5)--(2,0)--(2.5,.5);
+ \foreach \i in {0,1,2} {\draw (\i,0)--(\i,-.4) (\i+.5,.5)--(\i+.5,.9);
+  \fill (\i,0) circle (1.8pt) (\i+.5,.5) circle (1.8pt);
+  \node[below,font=\small] at (\i,-.4) {$\i$};
+  \node[above,font=\small] at (\i+.5,.9) {$\i$};}
+ \node[font=\small] at (1.25,-1.3) {$+$};
+ \begin{scope}[shift={(5,0)}]
+  \draw (-.5,.5)--(0,0)--(.5,.5)--(1,0)--(1.5,.5)--(2,0);
+  \foreach \i in {0,1,2} {\draw (\i,0)--(\i,-.4) (\i-.5,.5)--(\i-.5,.9);
+   \fill (\i,0) circle (1.8pt) (\i-.5,.5) circle (1.8pt);
+   \node[below,font=\small] at (\i,-.4) {$\i$};
+   \node[above,font=\small] at (\i-.5,.9) {$\i$};}
+  \node[font=\small] at (.75,-1.3) {$-$};
+ \end{scope}
+\end{tikzpicture}
+\caption{A positive and a negative band of width three with the positions
+of their lower and upper vertical edges. A single path from
+position $1$ to position $0$ uses two vertices in a positive band and
+four in a negative band.}
+\label{fig:bands}
+\end{figure}
+
+\begin{lemma}\label{lem:matrices}
+The normalized \hyperlink{nt-matrices}{positive-band transfers}
+for two paths and one path are respectively
+\begin{equation}\label{eq:transfers}
+ P=\begin{pmatrix}
+ 1&t&0\\
+ 1&1&t\\
+ 1&1&1
+ \end{pmatrix},
+ \qquad
+ S=\begin{pmatrix}
+ 1&t&t^2&u&0\\
+ 1&1&t&u&0\\
+ t&1&1&0&u\\
+ 0&u&u&t^2&0\\
+ u&0&0&0&t^2
+ \end{pmatrix}.
+\end{equation}
+The normalized three-path transfer is $1$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:line}
+Suppress the band index and write $E_i,O_i$ for the even
+and odd vertices at relative position $i$ in a positive band.
+Give them the consecutive \hyperlink{nt-line}{line coordinates}
+$2i,2i+1$.
+Once the occupied input and output pins are prescribed,
+the marked vertices of the line must be joined in consecutive
+pairs.
+Indeed, the first marked vertex begins an occupied interval.
+Every intermediate occupied vertex without a pin has degree
+two along the line, whereas the next marked vertex has only
+one available edge along it.
+Continuing proves the rule and uniqueness.
+
+For two paths retain precisely the interval pairings
+connecting the two input pins to the two output pins in order.
+Counting the vertices gives the three rows
+\[
+ (1,t,0),\qquad (1,1,t),\qquad (1,1,1).
+\]
+For example, the transition from $01$ to $12$ would connect
+the two input pins to each other and is forbidden.
+
+For a single incoming and a single outgoing pin at positions
+$i,j$, the interval has $|2i-2j-1|+1$ vertices.
+After normalization its weight is
+$x^{|2i-2j-1|-1}$.
+
+A transition between one occupied pin and three occupied
+pins uses five vertices and has normalized weight $u$.
+With incoming singleton positions $0,1,2$, respectively,
+the source attachments after a transition to three pins
+are $0,0,2$.
+In the reverse change of pin count, the fourth state permits
+outgoing positions $1,2$ and the fifth state permits only
+position $0$.
+The other choices close an existing link into a loop.
+
+When all three pins on both sides are used, the matching
+consists of the three adjacent intervals.
+It preserves the incoming connectivity and visits six
+vertices.
+This gives weight $t^2$ in the single-path calculation
+and weight $1$ in the three-path calculation.
+
+These possibilities exhaust the states of
+Lemma~\ref{lem:states}.
+\end{proof}
+
+\phantomsection\label{def:reflection}
+Let $J_3$ \hyperlink{nt-reflection}{reverse} the three pair states.
+Let $J_5$ reverse the first three singleton states and exchange
+the last two states.
+Write $J$ for the appropriate permutation matrix when its
+dimension is clear.
+\phantomsection\label{def:product}
+For $M=S,P$ let $M(w)$ denote the
+\hyperlink{nt-product}{normalized transfer} of the channel
+specified by $w$.
+Reflection gives $JMJ$ for a negative band, and the transfer
+of a word is the product of its band transfers in order.
+
+\section{Two growth rates}\label{sec:growth}
+
+\phantomsection\label{def:roots}
+Write $\rho(M)$ for the \hyperlink{nt-radius}{spectral radius}
+of a square matrix $M$, the largest modulus of its eigenvalues.
+\phantomsection\label{def:single-roots}
+For the \hyperlink{nt-single-roots}{one-path matrices} put
+\[
+ \alpha=\rho(S),\qquad \beta=\rho(SJ_5).
+\]
+\phantomsection\label{def:pair-roots}
+For the \hyperlink{nt-pair-roots}{two-path matrices} put
+\[
+ \gamma=\rho(P),\qquad \delta=\rho(PJ_3).
+\]
+
+\begin{lemma}\label{lem:perron}
+All four matrices in the definition of the roots are
+primitive. Their roots satisfy
+\[
+ \alpha>\gamma,\qquad \beta<\delta.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:primitive}
+A nonnegative matrix is \hyperlink{nt-primitive}{primitive}
+if some positive integer
+power is strictly positive entrywise.
+In each of the four directed graphs given by the positive
+entries, every vertex can reach every other vertex and there
+is a self-loop.
+By passing through the loop, walks between any two vertices
+can be extended to all sufficiently large lengths.
+This proves primitivity.
+
+From $t=1-1/\sqrt2$ and $u=x^3$ we obtain
+\[
+ .29<t<.30,\qquad .15<u<.16,\qquad .08<t^2<.09.
+\]
+For the bound on $u$, squaring the endpoints gives
+$.54<x<.542$. All terminating decimals here denote exact rationals.
+
+\phantomsection\label{def:comparison}
+Consider the positive \hyperlink{nt-comparison}{comparison vectors}
+$v,q,r,s$, where $\mathrm{T}$ denotes transposition,
+\[
+ v=(38,78,100,15,3)^{\mathrm{T}},\qquad
+ q=(60,100,90,13,8)^{\mathrm{T}},
+\]
+\[
+ r=(22,62,100)^{\mathrm{T}},\qquad
+ s=(53,84,100)^{\mathrm{T}}.
+\]
+Substitution of the preceding rational bounds into
+\eqref{eq:transfers} gives the componentwise comparisons
+\begin{align*}
+ Sv
+ &>(70.87,147.25,189.47,27.90,5.94)^{\mathrm{T}}
+   >1.85v,\\
+ Pr
+ &<(40.60,114,185)^{\mathrm{T}}
+   \le1.85r,\\
+ SJ_5q
+ &<(126.68,209.28,189.08,26.32,15.57)^{\mathrm{T}}
+   <2.2q,\\
+ PJ_3s
+ &>(124.36,199.37,236)^{\mathrm{T}}
+   >2.2s.
+\end{align*}
+For clarity, the third component of $Pr$ is $184$, and
+the third component of $PJ_3s$ is $237$.
+
+The Perron--Frobenius theorem for primitive nonnegative
+matrices gives a strictly positive left eigenvector for
+each matrix at its spectral radius.
+Multiplication by these left eigenvectors proves
+\[
+ \alpha>1.85>\gamma,\qquad
+ \beta<2.2<\delta .\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{def:logs}
+Define the \hyperlink{nt-logs}{logarithmic growth differences}
+using natural logarithms by
+\[
+ A=\log(\alpha/\gamma),\qquad
+ B=\log(\beta/\delta).
+\]
+Thus $A>0$ and $B<0$.
+
+\begin{lemma}\label{lem:irrational}
+The number $A/|B|$ is irrational.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:base-field}
+Let $\mathbb Q$ denote the rational numbers and put
+$K=\mathbb Q(t)=\mathbb Q(\sqrt2)$, our
+\hyperlink{nt-base-field}{base field}.
+The element $t$ satisfies
+\[
+ 2t^2-4t+1=0.
+\]
+\phantomsection\label{def:diagonal}
+Conjugate $S$ by $\operatorname{diag}(1,1,1,1/x,1/x)$,
+with its inverse on the left. Here $\operatorname{diag}$
+forms the \hyperlink{nt-diagonal}{diagonal matrix} with the
+listed entries.
+The upper right occurrences of $u$ become $t$, and the
+lower left occurrences become $t^2$.
+The conjugating matrix commutes with $J_5$.
+\phantomsection\label{def:indeterminate}
+Consequently both $S$ and $SJ_5$ have characteristic
+polynomials in $K[z]$, where $z$ is the
+\hyperlink{nt-indeterminate}{polynomial indeterminate}.
+
+\phantomsection\label{def:adic}
+We use the \hyperlink{nt-adic}{field of $7$-adic numbers}
+$\mathbb Q_7$ and its valuation ring $\mathbb Z_7$.
+Write $\mathbb Z_7^\times$ for the group of units of this ring.
+
+\phantomsection\label{def:lifting}
+For \hyperlink{nt-lifting}{simple-root lifting}, let
+$g\in\mathbb Z_7[z]$, let $a\in\mathbb Z_7$ and let $j\ge1$
+be an integer. Suppose that
+\[
+ g(a)\equiv0\pmod{7^j},\qquad g'(a)\in\mathbb Z_7^\times,
+\]
+where $g'$ is the formal derivative.
+There is a unique residue $h$ modulo $7$ for which
+\[
+ g(a)+7^jh g'(a)\equiv0\pmod{7^{j+1}}.
+\]
+In the expansion of $g(a+7^jh)$, every term of order at
+least two in $7^jh$ is divisible by $7^{2j}$ and hence by
+$7^{j+1}$. Thus $a+7^jh$ is a root modulo $7^{j+1}$,
+and its derivative remains a unit since $j\ge1$.
+Iteration and completeness give a root in $\mathbb Z_7$
+with the prescribed initial residue.
+
+The polynomial $2z^2-4z+1$ has a simple root $3$ modulo $7$.
+Lifting this root gives an embedding of $K$ into
+$\mathbb Q_7$ with $t\equiv3\pmod7$.
+
+\phantomsection\label{def:residue-field}
+Let $\mathbb F_7=\mathbb Z_7/7\mathbb Z_7$ be the
+\hyperlink{nt-residue-field}{residue field}.
+\phantomsection\label{def:reduction}
+In the chosen embedding the conjugated one-path matrix
+reduces over $\mathbb F_7$ to the
+\hyperlink{nt-reduction}{matrix} $R$ given by
+\[
+ R=\begin{pmatrix}
+ 1&3&2&3&0\\
+ 1&1&3&3&0\\
+ 3&1&1&0&3\\
+ 0&2&2&2&0\\
+ 2&0&0&0&2
+ \end{pmatrix}.
+\]
+\phantomsection\label{def:polys}
+With $I$ denoting the identity matrix of the required size,
+let $f(z)=\det(zI-R)$ and $b(z)=\det(zI-RJ_5)$ in
+$\mathbb F_7[z]$. Expansion of these
+\hyperlink{nt-polys}{characteristic polynomials} gives
+\begin{align*}
+ f(z)&=z^5+z^3+2z^2+6z+5,\\
+ b(z)&=z^5+z^4+3z^3+3z^2+6z+5.
+\end{align*}
+\phantomsection\label{def:shift}
+For example, with the \hyperlink{nt-shift}{abbreviation}
+$a=z-1$, expansion of the first determinant along its last
+two rows gives
+\[
+ f(z)=(z-2)^2(a^3-5a-1)
+       +(z-2)(a^2+1)-a-4.
+\]
+For the second determinant the matrix being subtracted
+from $zI$ is
+\[
+ RJ_5=\begin{pmatrix}
+ 2&3&1&0&3\\
+ 3&1&1&0&3\\
+ 1&1&3&3&0\\
+ 2&2&0&0&2\\
+ 0&0&2&2&0
+ \end{pmatrix}.
+\]
+In particular $b(3)=0$ and $b'(3)=2$ in $\mathbb F_7$.
+
+We give an explicit irreducibility check for $f$.
+In the quotient by $f$ the relation
+\[
+ z^5=2+z+5z^2+6z^3
+\]
+gives the following coefficient rows in increasing powers
+of $z$.
+\[
+\begin{array}{c|rrrrr}
+ &1&z&z^2&z^3&z^4\\ \hline
+ z^7  &5&6&4&2&5\\
+ z^{14}&2&6&4&3&0\\
+ z^{21}&3&3&1&2&0\\
+ z^{28}&3&3&6&4&1
+\end{array}
+\]
+These rows follow by multiplying successively by $z$ and
+replacing $z^5$ by the displayed expression.
+Taking the \phantomsection\label{def:power49}\hyperlink{nt-power49}{seventh power}
+of the first row in characteristic seven now gives
+\[
+ z^{49}-z\equiv6z^3+2z^2+3z+1\pmod f.
+\]
+The remainder factors over $\mathbb F_7$ as
+\[
+ 6z^3+2z^2+3z+1=6(z-2)(z^2-3).
+\]
+Now $f(2)=2$ in $\mathbb F_7$, and
+\[
+ f(z)\equiv4z+4\pmod{z^2-3}.
+\]
+The root $-1$ of $4z+4$ is not a root of $z^2-3$.
+Thus $\gcd(f,z^{49}-z)=1$.
+\phantomsection\label{def:extension-field}
+Every irreducible polynomial over $\mathbb F_7$ of degree
+one or two divides $z^{49}-z$, since its roots lie in
+$\mathbb F_{49}$, the \hyperlink{nt-extension-field}{field
+of $49$ elements}.
+A reducible polynomial of degree five has an irreducible
+factor of degree at most two.
+It follows that $f$ is irreducible.
+
+The characteristic polynomial of $S$ is monic over
+$\mathbb Z_7$ in the chosen embedding.
+Irreducibility of its reduction implies irreducibility over
+$\mathbb Q_7$ by Gauss's lemma, and hence over $K$.
+In particular $[K(\alpha):K]=5$.
+
+We next show that $\alpha$ still has degree five over
+$K(\beta)$.
+If $[K(\beta):K]<5$, this degree is relatively prime to
+five.
+The field $K(\alpha,\beta)$ contains $K(\alpha)$, so its
+degree over $K$ is divisible by five.
+The tower law and the upper bound five for the degree of
+$\alpha$ over $K(\beta)$ prove the assertion in this case.
+
+If $[K(\beta):K]=5$, the characteristic polynomial of
+$SJ_5$ is the minimal polynomial of $\beta$ over $K$.
+Its simple reduced root $3$ lifts to a root in
+$\mathbb Q_7$ by the lifting argument above.
+This gives an embedding of $K(\beta)$ into $\mathbb Q_7$
+extending the chosen embedding of $K$.
+Irreducibility of the characteristic polynomial of $S$
+over $\mathbb Q_7$ gives irreducibility over the embedded
+field $K(\beta)$ as well.
+
+\phantomsection\label{def:extension}
+Put
+\[
+ F=K(\beta,\gamma,\delta).
+\]
+In forming this \hyperlink{nt-extension}{extension field},
+each of $\gamma$ and $\delta$ satisfies a cubic polynomial
+over $K$.
+Adjoining them successively increases the degree at each
+step by at most three.
+The same tower-law argument therefore gives
+\[
+ [F(\alpha):F]=5.
+\]
+
+\phantomsection\label{def:powers}
+No \hyperlink{nt-powers}{positive power} $\alpha^q$,
+$q\ge1$ an integer, belongs to $F$.
+Indeed, an embedding of $F(\alpha)$ into the complex numbers
+$\mathbb C$ fixing $F$ can send $\alpha$ to a different conjugate.
+Such a conjugate is another root of the characteristic
+polynomial of $S$.
+Primitivity implies that its modulus is strictly smaller
+than $\alpha$.
+This is impossible if a positive power of $\alpha$ is fixed
+by the embedding.
+
+\phantomsection\label{def:rational}
+Finally, suppose $A/|B|=p/q$ for
+\hyperlink{nt-rational}{positive integers} $p,q$. Then
+\[
+ (\alpha/\gamma)^q=(\delta/\beta)^p.
+\]
+This would put $\alpha^q$ in $F$, a contradiction.
+\end{proof}
+
+\section{The two chambers}\label{sec:chambers}
+
+\phantomsection\label{def:chambers}
+Fix an integer \hyperlink{nt-chambers}{$L\ge2$}.
+Place a chamber of $2L$ positive bands at each end of a
+three-column channel of length $H\ge1$.
+As in a positive band of width three, the odd row of each
+chamber band occupies the same columns as its even row.
+These are the consecutive columns $-2L,\ldots,2L$ in the
+chamber's local indexing.
+Align the middle three positions at the chamber interface
+with the three positions at the adjacent end of the
+channel.
+At the bottom of the lower chamber and the top of the
+upper chamber choose the ports in positions $-L,0,L$.
+
+The upper chamber is translated in lattice coordinates to
+make this alignment.
+In particular its local geometry and the positions of its
+ports relative to the interface are independent of the
+length and orientations of the channel.
+
+Retain all lattice edges between the chosen vertices.
+\phantomsection\label{def:connectors}
+Since $H\ge1$, each chamber meets a channel band along
+precisely three vertical edges, by the interband adjacency
+rule. We call these edges \hyperlink{nt-connectors}{connectors}.
+
+\begin{lemma}\label{lem:geometry}
+The resulting graph is a domain.
+The six ports have the prescribed same-row spacings and
+clearances. Their minimum pairwise distance is at least
+\begin{equation}\label{eq:distance}
+ \min\left\{\sqrt3 L,\ \frac32(H+4L)-1\right\}.
+\end{equation}
+The middle pairing separates the exterior pairings.
+\end{lemma}
+
+\begin{proof}
+Each retained band is connected and successive bands have
+a common vertical connection.
+Thus the graph is connected.
+
+On every infinite zigzag line the retained vertices form a
+single interval or the empty set.
+Every omitted vertex can therefore reach infinity along a
+half-line of omitted vertices.
+This proves the required condition on the complement.
+
+The bottom and top ports have exposed outward vertical
+edges. Consecutive ports on each endpoint row are
+$\sqrt3 L$ apart, and each outermost port is $\sqrt3 L$
+from the nearer end of its row.
+There are $H+4L$ bands.
+The embedding gives vertical distance
+$3(H+4L)/2-1$ between the first even row and the last odd
+row, proving \eqref{eq:distance}.
+
+Let a simple middle path be given.
+Extend it by the downward vertical ray at its bottom port
+and the upward vertical ray at its top port.
+The graph lies in the closed slab between the two endpoint
+rows, so these rays meet the path only at their starting
+points.
+The resulting proper simple polygonal line separates the
+plane, by applying the Jordan curve theorem after adjoining
+the point at infinity.
+
+If the middle path visits one of the four other ports,
+there cannot be two exterior paths avoiding it.
+Otherwise, follow the exposed edges of the two left ports
+into the exterior half-planes.
+They can be joined there, around the left side of the
+bounded part of the curve, without crossing the extended
+middle path.
+The two right ports can be joined in the same way on the
+right.
+The two sides are distinct, as is seen on a horizontal line
+strictly below the graph, which crosses the downward ray
+once.
+
+By planarity an exterior path avoiding the middle path at
+vertices cannot cross any of its edges. It cannot meet the
+added rays either. Each avoiding exterior path therefore
+stays in the corresponding component of the complement.
+Whenever both exterior paths avoid the middle path, they
+are consequently disjoint.
+\end{proof}
+
+\begin{lemma}\label{lem:positive}
+For every channel word of length $H\ge1$ the seven masses
+of the resulting domain are strictly positive.
+\end{lemma}
+
+\begin{proof}
+Construct three disjoint paths simultaneously.
+In each of the first $L-1$ lower chamber bands move the
+left path one position to the right and the right path one
+position to the left.
+Keep the middle path at position zero.
+In the remaining bands keep all three positions fixed.
+
+Using line coordinates $2i,2i+1$ for $E_i,O_i$ in a
+positive band, the middle interval is $[0,1]$.
+The last inward moves use the intervals
+\[
+ [-4,-1],\qquad [3,4].
+\]
+They miss the middle interval and one another.
+Earlier inward moves lie farther away.
+The three paths therefore reach positions $-1,0,1$ at
+the lower interface.
+
+In every channel band match the three relative positions
+to the same relative positions in the next row.
+The three adjacent intervals give this matching for either
+orientation.
+
+In the upper chamber expand the two exterior paths outward
+by one position per band for $L-1$ bands and keep all
+remaining positions fixed.
+The first outward moves occupy
+\[
+ [-3,-2],\qquad [2,5].
+\]
+These intervals are disjoint from $[0,1]$ and from one
+another.
+Later outward moves are farther from the middle interval.
+
+This constructs a disjoint triple of positive weight.
+Deleting paths from this triple proves positivity for every
+nonempty subset.
+\end{proof}
+
+\phantomsection\label{def:functionals}
+For a nonempty subset $I$ write $a=|I|$ and define the
+\hyperlink{nt-family-transfer}{transfer for the selected family} by
+\[
+ M_I=
+ \begin{cases}
+ S,&a=1,\\
+ P,&a=2,\\
+ (1),&a=3.
+ \end{cases}
+\]
+Use $M_I(w)$ for the corresponding channel product.
+
+\begin{lemma}\label{lem:functionals}
+For each fixed $L\ge2$ and each nonempty $I$ there are
+nonzero nonnegative \hyperlink{nt-vectors}{chamber vectors}
+$\ell_I(L)$ and $r_I(L)$, written as columns and independent
+of $w$, such that for every word of length $H\ge1$
+\begin{equation}\label{eq:functionals}
+ Z_I=t^{aH}\ell_I(L)^{\mathrm{T}}M_I(w)r_I(L).
+\end{equation}
+For the three-path case the vectors and the matrix are
+one-dimensional.
+\end{lemma}
+
+\begin{proof}
+Cut the three connectors at the lower interface.
+Sum the vertex weights of the lower chamber configurations
+with a given state of Lemma~\ref{lem:states}.
+These sums form the entries of $\ell_I(L)$.
+
+Each selected source must belong to a component ending at
+a connector.
+Any other component joins two connectors.
+A component closing into a loop or joining two selected
+sources is inadmissible.
+Thus the state description continues to hold even when a
+single path crosses the interface more than once.
+
+At the upper interface, fix the state of the portion already
+processed.
+Sum the weights of the upper chamber configurations which,
+when joined to this state, complete the prescribed paths
+without creating a loop.
+These sums form $r_I(L)$.
+
+In particular, when one path uses three connectors at the
+upper interface, the arch joining two pins in the upper
+chamber cannot coincide with the arch already present
+below the interface.
+Coinciding arches would form a closed component.
+The other allowed arch joins the two portions into one
+through path.
+For two and three paths, the order of the through
+attachments determines the matching with the selected
+terminals.
+
+The state consequently contains all the information needed
+to decide a completion.
+Each full family has a unique decomposition into lower
+chamber, channel and upper chamber configurations.
+The cuts are through edges, so every visited vertex is
+counted exactly once.
+
+The chamber sums are finite and nonnegative.
+Lemma~\ref{lem:positive} supplies a compatible pair of
+positive entries for each $I$.
+Translation of the upper chamber preserves its configuration
+weights and gives independence of the channel word.
+Restoring the normalization of Lemma~\ref{lem:matrices}
+proves \eqref{eq:functionals}.
+\end{proof}
+
+\section{Choice of the channel}\label{sec:limit}
+
+\phantomsection\label{def:balanced}
+For positive integers $m,n$ use the
+\hyperlink{nt-balanced}{balanced word}
+\[
+ w_{m,n}=+^m-^m(+-)^n,\qquad H=2m+2n.
+\]
+It has equally many bands of the two orientations.
+For $M=S,P$, \hyperlink{nt-matrix-powers}{multiplication} and $J^2=I$ give
+\begin{equation}\label{eq:word}
+ M(w_{m,n})=M^mJM^mJ(MJ)^{2n}
+           =M^m(JMJ)^m(MJ)^{2n}.
+\end{equation}
+
+\phantomsection\label{def:projections}
+For a primitive nonnegative matrix $D$ denote its
+\hyperlink{nt-projections}{Perron projection} by $\Pi_D$.
+The Perron--Frobenius theorem gives
+\[
+ \lim_{j\to\infty}\rho(D)^{-j}D^j=\Pi_D,
+\]
+where $\Pi_D$ is a rank-one matrix with every entry
+strictly positive.
+Indeed, the Perron root is simple, the left and right
+Perron eigenvectors are strictly positive, and all other
+eigenvalues have strictly smaller modulus.
+The assertion follows by decomposing into generalized
+eigenspaces.
+
+\begin{proposition}\label{prop:asymptotic}
+For every fixed integer $L\ge2$ there is a constant $C(L)>0$
+such that, as both $m,n\to\infty$,
+\begin{equation}\label{eq:asymptotic}
+ \log Y=\log C(L)+6mA+6nB+o_L(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The matrix $JMJ$ is similar to $M$.
+By Lemma~\ref{lem:perron} and \eqref{eq:word}, the
+\phantomsection\label{def:projection-product}\hyperlink{nt-projection-product}{Perron projections} give
+\[
+ \frac{M(w_{m,n})}
+ {\rho(M)^{2m}\rho(MJ)^{2n}}
+ \longrightarrow
+ \Pi_M\Pi_{JMJ}\Pi_{MJ}.
+\]
+The product on the right has all its entries strictly
+positive.
+Contraction with the two nonzero nonnegative chamber
+vectors of Lemma~\ref{lem:functionals} therefore has a
+strictly positive limit.
+
+\phantomsection\label{def:constants}
+For $a=1,2$ let $C_I(L)$ be the contraction of
+$\Pi_M\Pi_{JMJ}\Pi_{MJ}$ with $\ell_I(L)^{\mathrm{T}}$
+and $r_I(L)$, where $M=M_I$.
+For $a=3$ put $C_{012}(L)=\ell_{012}(L)^{\mathrm{T}}r_{012}(L)$.
+These \hyperlink{nt-constants}{positive constants} give
+\begin{align*}
+ Z_i
+ &=t^H C_i(L)\alpha^{2m}\beta^{2n}(1+o_L(1)),\\
+ Z_{ij}
+ &=t^{2H} C_{ij}(L)\gamma^{2m}\delta^{2n}(1+o_L(1)),\\
+ Z_{012}
+ &=t^{3H} C_{012}(L).
+\end{align*}
+The last equality is exact because the normalized triple
+transfer is one.
+\phantomsection\label{def:constant-ratio}
+Define their \hyperlink{nt-constant-ratio}{quotient} by
+\[
+ C(L)=\frac{C_{012}(L)C_0(L)C_1(L)C_2(L)}
+ {C_{01}(L)C_{02}(L)C_{12}(L)}.
+\]
+The numerator and denominator of \eqref{eq:quotient}
+both contain the factor $t^{6H}$.
+After cancellation the remaining factors give
+\eqref{eq:asymptotic}.
+\phantomsection\label{def:error}
+The \hyperlink{nt-error}{error term} $o_L(1)$ denotes a quantity
+tending to zero as both $m,n$ tend to infinity with $L$ fixed.
+\end{proof}
+
+\begin{lemma}\label{lem:density}
+\phantomsection\label{def:density}
+If $\theta>0$ is irrational, then for every real target $c$,
+every tolerance $\varepsilon>0$ and every positive integer
+\hyperlink{nt-density}{lower bound} $N$, there exist integers
+$m,n\ge N$ such that
+\[
+ |m\theta-n-c|<\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:step}
+The pigeonhole principle applied to the fractional parts
+of sufficiently many multiples of $\theta$ gives a positive
+integer $h$ and an integer $j$ for which the
+\hyperlink{nt-step}{signed step} $\eta=h\theta-j$ satisfies
+\[
+ 0<|\eta|<\min\{\varepsilon,1/2\}.
+\]
+Modulo one, successive additions of $\eta$ in its given
+direction produce an $|\eta|$-dense subset of the circle
+after at most $\lceil1/|\eta|\rceil$ additions.
+This follows by dividing a traversal of an interval of
+length one into steps of length $|\eta|$.
+
+\phantomsection\label{def:start}
+Start at the fractional part of $m_0\theta$, where the
+\hyperlink{nt-start}{starting integer} $m_0\ge N$ is large
+enough that $m_0\theta-c>N+1$.
+After some integer number $k\ge0$ of additions,
+$m=m_0+kh$ gives $m\theta-c$ within $\varepsilon$ of an integer.
+Taking the nearest integer gives $n\ge N$ and the required
+inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First assume $0<y<\infty$.
+Fix $L$ and choose an integer $N$ with
+\phantomsection\label{def:spacing-square}\hyperlink{nt-spacing-square}{$N\ge L^2$} so large that
+the absolute value of the error in \eqref{eq:asymptotic}
+is below $1/(2L)$ whenever $m,n\ge N$.
+
+\phantomsection\label{def:theta}
+By Lemmas~\ref{lem:perron} and \ref{lem:irrational},
+the \hyperlink{nt-theta}{growth ratio}
+\[
+ \theta=\frac{A}{|B|}
+\]
+is positive and irrational.
+Apply Lemma~\ref{lem:density} with
+\[
+ c=\frac{\log y-\log C(L)}{6|B|},
+ \qquad
+ \varepsilon=\frac{1}{12L|B|}.
+\]
+The resulting $m,n\ge N$ satisfy
+\[
+ \big|\log C(L)+6mA+6nB-\log y\big|
+ <\frac{1}{2L}.
+\]
+It follows that
+\[
+ |\log Y-\log y|<\frac1L.
+\]
+
+\phantomsection\label{def:endpoints}
+For the \hyperlink{nt-endpoints}{endpoint limits} let $k$
+run through the positive integers.
+For $y=0$ take $(m,n)=(k,k^2)$.
+For fixed $L$, the right side of \eqref{eq:asymptotic}
+tends to $-\infty$ as $k\to\infty$ because $B<0$.
+We can therefore require $m,n\ge L^2$ and $Y<1/L$.
+For $y=\infty$ take $(m,n)=(k^2,k)$.
+The term with coefficient $A>0$ now dominates, so we can
+require $m,n\ge L^2$ and $Y>L$.
+
+Make the corresponding choices separately for $L=L_s$
+at each index $s$.
+Lemma~\ref{lem:geometry} gives the separation of the
+pairings and the claimed row spacings and clearances.
+Since $H=2m+2n\ge4L_s^2$, the bound
+\eqref{eq:distance} tends to infinity.
+Lemma~\ref{lem:positive} gives positivity of all seven
+masses.
+The chosen inequalities imply the required limit in every
+case.
+\end{proof}
+
+\subsection*{Values at small size}
+The masses can be computed for any width by following the vertical edges
+in use from band to band, since the used edges above and below one band
+determine the pairing inside it. Table~\ref{tab:values} lists $Y$ for
+the domains with $L=2$ and the words $w_{m,n}$. The growth rates are
+$A=0.034480$ and $B=-0.125251$ to six places. The last column approaches
+$\log C(2)=-2.0226$, in agreement with \eqref{eq:asymptotic}. At
+$(m,n)=(30,5)$ the quotient exceeds one, and at $(5,30)$ it is below
+$10^{-10}$. The calculation does not use the matrices
+\eqref{eq:transfers}, and in bare channels with three and four bands it
+agrees with a direct enumeration of the paths.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrll}
+\toprule
+$m$ & $n$ & $Y$ & $\log Y-6mA-6nB$\\
+\midrule
+$1$ & $1$ & $0.147396$ & $-1.37001$\\
+$2$ & $2$ & $0.0601029$ & $-1.72245$\\
+$4$ & $4$ & $0.0161051$ & $-1.95012$\\
+$8$ & $8$ & $0.00170278$ & $-2.01849$\\
+$12$ & $4$ & $0.0784115$ & $-2.02232$\\
+$4$ & $12$ & $3.94406\cdot10^{-5}$ & $-1.95017$\\
+$16$ & $16$ & $2.17350\cdot10^{-5}$ & $-2.02258$\\
+$30$ & $5$ & $1.53156$ & $-2.02258$\\
+$5$ & $30$ & $6.23934\cdot10^{-11}$ & $-1.98681$\\
+\bottomrule
+\end{tabular}
+\caption{The avoidance quotient for $L=2$ and the channel words
+$w_{m,n}$.}
+\label{tab:values}
+\end{table}
+
+Only the existence and strict positivity of the chamber
+constants for a fixed spacing enter the proof.
+No bound on their variation with $L$ is needed, and the
+argument gives no uniform rate of convergence in $L$.
+The channel remains three columns wide throughout.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let the domains approximate a fixed simply connected domain with
+six distinct marked boundary points. Does $Y$ then stay bounded away
+from $0$ and from $\infty$? The domains of Theorem~\ref{thm:main}
+do not approximate a fixed domain, since the port spacings may be
+small compared with the diameter.
+\item Fix a channel width larger than three. Can $Y$ still approach
+every number in $[0,\infty]$? In width three the three paths cross
+each band in one way, so their joint mass carries no growth rate of its
+own. In a wider channel there are several ways, and the matrices of
+Section~\ref{sec:growth} do not describe them.
+\item How does the constant $C(L)$ of
+Proposition~\ref{prop:asymptotic} behave as $L\to\infty$, and can the
+error term there be made uniform in $L$? The proof uses only that
+$C(L)$ is positive for each fixed $L$, which follows from the
+positivity of the Perron projections and of the chamber vectors.
+\end{enumerate}
+
+\section*{Code and data availability}
+
+The program for Table~\ref{tab:values} is
+\path{code/avoidance_quotient.py} and its output is
+\path{code/avoidance_quotient.out}. Both are at
+\url{https://github.com/yspennstate/three-path-avoidance-honeycomb}.
+The Math Brain research atlas at
+\url{https://yspennstate.github.io/math-brain/} is a separate, public
+page of the research program, and the repository at
+\url{https://github.com/yspennstate/math-brain-public} describes its
+method.
+
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents, OpenAI
+Codex and Claude (Anthropic), work. They are connected to Math
+Brain~\cite{MathBrain}, a shared, persistent memory in which agents
+record claims, proofs, failed attempts and methods, described
+in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{Framework}.
+
+\section*{Funding}
+
+Y. Shmalo was supported by the European Research Council (ERC) under
+the European Union's Horizon Europe research and innovation program
+(grant agreement No.~101041711), by Convex Nexus Capital, by the Israel
+Science Foundation (grant number 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by
+Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management
+role at Convex Nexus Capital.
+
+\section*{\normalfont\Large\bfseries Declaration of generative AI}
+\normalfont\normalsize
+
+This paper is part of a broader research project on AI proving
+mathematical problems. The connective constant that fixes the vertex weight is due to
+Duminil-Copin and Smirnov~\cite{DCS}. Agents running OpenAI Codex
+(GPT-6.3 Astra), working through Math
+Brain~\cite{MathBrain,MathBrainPaper} on the Brain
+framework~\cite{Framework}, wrote the statement and proof of
+Theorem~\ref{thm:main} and the first text. An agent running Claude
+Opus 5.6 (Anthropic) checked the proofs and wrote the figures and the
+program for Table~\ref{tab:values}. An agent running Claude Sonnet 5.5
+(Anthropic) separately checked the proofs. An agent running Claude
+Sonnet 5.6 (Anthropic) drafted the section of open problems.
+The work has not had independent peer review. The author set the research
+direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{DCS}
+H.~Duminil-Copin and S.~Smirnov,
+\emph{The connective constant of the honeycomb lattice equals
+$\sqrt{2+\sqrt 2}$},
+\href{https://doi.org/10.4007/annals.2012.175.3.14}
+{Ann. of Math. (2) \textbf{175} (2012), no.~3, 1653--1665}.
+
+\bibitem{KL}
+M.~J.~Kozdron and G.~F.~Lawler,
+\emph{The configurational measure on mutually avoiding SLE paths},
+in: Universality and renormalization, Fields Inst. Commun. \textbf{50},
+Amer. Math. Soc., Providence, RI, 2007, 199--224,
+\href{https://arxiv.org/abs/math/0605159}{arXiv:math/0605159}.
+
+\bibitem{MathBrain}
+Y. Shmalo,
+\emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, 2026.
+\href{https://doi.org/10.5281/zenodo.24156239}
+{doi:10.5281/zenodo.24156239}.
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{Framework}
+Y. Shmalo,
+\emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+
+{\small
+\setlength{\LTpre}{2pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+$\mathcal H$ &
+\leavevmode\hypertarget{nt-lattice}{Honeycomb lattice} with its unit-edge embedding &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:lattice]{page~\pageref*{def:lattice}}\\\addlinespace[6pt]
+
+$i,k,e,\mathbb Z^2$ &
+\leavevmode\hypertarget{nt-coordinates}{Column}, row, parity sign $(-1)^{k+1}$
+and integer coordinate lattice &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:lattice]{page~\pageref*{def:lattice}}\\\addlinespace[6pt]
+
+$j,E_i^j,O_i^j$ &
+\leavevmode\hypertarget{nt-embedding}{Band index} and its even-row and
+odd-row vertices in column $i$ &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:embedding]{page~\pageref*{def:embedding}}\\\addlinespace[6pt]
+
+$G$ &
+\leavevmode\hypertarget{nt-domain}{Finite connected induced domain} without finite components
+of omitted lattice vertices &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:domain]{page~\pageref*{def:domain}}\\\addlinespace[6pt]
+
+Boundary port &
+\leavevmode\hypertarget{nt-port}{Retained vertex} with an exposed edge to the exterior &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:port]{page~\pageref*{def:port}}\\\addlinespace[6pt]
+
+$b_0,b_1,b_2$,\newline
+$d_0,d_1,d_2$ &
+\leavevmode\hypertarget{nt-ports}{Bottom and top ports} of path $i$,
+indexed from left to right on each row &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:ports]{page~\pageref*{def:ports}}\\\addlinespace[6pt]
+
+$b_i,d_i$,\newline $\gamma_i,|\gamma_i|$ &
+\leavevmode\hypertarget{nt-paths}{Bottom and top endpoints}, simple path
+between them and number of visited vertices &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:paths]{page~\pageref*{def:paths}}\\\addlinespace[6pt]
+
+$x,t,u$,\newline $x^2,x^3,t^2$ &
+\leavevmode\hypertarget{nt-weights}{Vertex weight} $x=(2+\sqrt2)^{-1/2}$,
+with $t=x^2$, $u=x^3$ and $t^2=x^4$ &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:weights]{page~\pageref*{def:weights}}\\\addlinespace[6pt]
+
+$I,Z_I$ &
+\leavevmode\hypertarget{nt-masses}{Nonempty subset} of path indices and its disjoint-family
+partition function &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:masses]{page~\pageref*{def:masses}}\\\addlinespace[6pt]
+
+$Z_i,Z_{ij},Z_{012}$,\newline
+$Z_0,Z_1,Z_2$,\newline
+$Z_{01},Z_{02},Z_{12}$ &
+\leavevmode\hypertarget{nt-subscripts}{One-, two- and three-path masses}
+with the selected indices listed in increasing order &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:subscripts]{page~\pageref*{def:subscripts}}\\\addlinespace[6pt]
+
+$p_{ij},T$,\newline $p_{01},p_{02},p_{12}$ &
+\leavevmode\hypertarget{nt-probabilities}{Pairwise avoidance probabilities}
+and probability of mutual avoidance of all three paths &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:probabilities]{page~\pageref*{def:probabilities}}\\\addlinespace[6pt]
+
+$Y$ &
+\leavevmode\hypertarget{nt-quotient}{Mutual avoidance probability} divided
+by the product of the three pairwise probabilities &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[eq:quotient]{page~\pageref*{eq:quotient}}\\\addlinespace[6pt]
+
+Separator &
+\leavevmode\hypertarget{nt-separator}{Conditional separation} of the exterior
+paths whenever both avoid the middle path &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:separator]{page~\pageref*{def:separator}}\\\addlinespace[6pt]
+
+Row pitch &
+\leavevmode\hypertarget{nt-pitch}{Horizontal distance} $\sqrt3$ between consecutive vertices
+of one row &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[def:spacing]{page~\pageref*{def:spacing}}\\\addlinespace[6pt]
+
+$y,s,L_s,G_s$ &
+\leavevmode\hypertarget{nt-spacing}{Target limit}, sequence index,
+prescribed integer spacing and corresponding domain &
+\hyperref[sec:intro]{Section~\ref*{sec:intro}} &
+\hyperref[thm:main]{page~\pageref*{thm:main}}\\\addlinespace[6pt]
+
+Band &
+\leavevmode\hypertarget{nt-band}{Two consecutive rows} forming a zigzag
+line, with vertical edges to adjacent bands &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:band]{page~\pageref*{def:band}}\\\addlinespace[6pt]
+
+$h,+,-$ &
+\leavevmode\hypertarget{nt-orientations}{Leftmost even-row column} and
+the two orientations of a three-column band &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:orientations]{page~\pageref*{def:orientations}}\\\addlinespace[6pt]
+
+$w,H$ &
+\leavevmode\hypertarget{nt-word}{Channel word} and its positive integer
+length $H\ge1$ in bands &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:word]{page~\pageref*{def:word}}\\\addlinespace[6pt]
+
+Pin &
+\leavevmode\hypertarget{nt-pin}{Occupied cut edge} or prescribed endpoint
+terminal in a transfer calculation &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:pin]{page~\pageref*{def:pin}}\\\addlinespace[6pt]
+
+$a,k$ &
+\leavevmode\hypertarget{nt-cut}{Number of disjoint through paths} and
+number of occupied pins at a three-edge cut &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:cut]{page~\pageref*{def:cut}}\\\addlinespace[6pt]
+
+$t^a$,\newline $01,02,12$ &
+\leavevmode\hypertarget{nt-normalization}{Band weight divisor} for $a$
+paths and ordered list of two-path states &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:transfers]{page~\pageref*{def:transfers}}\\\addlinespace[6pt]
+
+$S,P$ &
+\leavevmode\hypertarget{nt-matrices}{Normalized positive-band transfers} for one and
+two paths &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[eq:transfers]{page~\pageref*{eq:transfers}}\\\addlinespace[6pt]
+
+$E_i,O_i$,\newline $2i,2i+1$ &
+\leavevmode\hypertarget{nt-line}{Even and odd vertices} with the band
+index suppressed, and their zigzag line coordinates &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:line]{page~\pageref*{def:line}}\\\addlinespace[6pt]
+
+$J_3,J_5,J$ &
+\leavevmode\hypertarget{nt-reflection}{Reflection permutations} on the
+two-path and one-path states, with $J$ of the appropriate size &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:reflection]{page~\pageref*{def:reflection}}\\\addlinespace[6pt]
+
+$M,M(w),JMJ$ &
+\leavevmode\hypertarget{nt-product}{Positive-band transfer} $S$ or $P$,
+ordered channel product and negative-band transfer &
+\hyperref[sec:bands]{Section~\ref*{sec:bands}} &
+\hyperref[def:product]{page~\pageref*{def:product}}\\\addlinespace[6pt]
+
+$\rho(M)$ &
+\leavevmode\hypertarget{nt-radius}{Largest modulus} of an eigenvalue of $M$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:roots]{page~\pageref*{def:roots}}\\\addlinespace[6pt]
+
+$\alpha,\beta$ &
+\leavevmode\hypertarget{nt-single-roots}{Spectral radii} of the one-path transfer
+and its product with the reflection matrix &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:single-roots]{page~\pageref*{def:single-roots}}\\\addlinespace[6pt]
+
+$\gamma,\delta$ &
+\leavevmode\hypertarget{nt-pair-roots}{Spectral radii} of the two-path transfer
+and its product with the reflection matrix &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:pair-roots]{page~\pageref*{def:pair-roots}}\\\addlinespace[6pt]
+
+Primitive matrix &
+\leavevmode\hypertarget{nt-primitive}{Nonnegative matrix} having a strictly
+positive integer power entrywise &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:primitive]{page~\pageref*{def:primitive}}\\\addlinespace[6pt]
+
+$v,q,r,s,\mathrm{T}$ &
+\leavevmode\hypertarget{nt-comparison}{Positive comparison columns} for
+$S,SJ_5,P,PJ_3$, respectively, and the transpose superscript &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:comparison]{page~\pageref*{def:comparison}}\\\addlinespace[6pt]
+
+$A,B$ &
+\leavevmode\hypertarget{nt-logs}{Natural logarithms} of $\alpha/\gamma$ and $\beta/\delta$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:logs]{page~\pageref*{def:logs}}\\\addlinespace[6pt]
+
+$\mathbb Q,K$ &
+\leavevmode\hypertarget{nt-base-field}{Rational numbers} and the base
+field $K=\mathbb Q(t)=\mathbb Q(\sqrt2)$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:base-field]{page~\pageref*{def:base-field}}\\\addlinespace[6pt]
+
+$\operatorname{diag}$ &
+\leavevmode\hypertarget{nt-diagonal}{Diagonal matrix} formed from the
+listed diagonal entries &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:diagonal]{page~\pageref*{def:diagonal}}\\\addlinespace[6pt]
+
+$z,K[z]$ &
+\leavevmode\hypertarget{nt-indeterminate}{Polynomial variable} and polynomial
+ring over the base field &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:indeterminate]{page~\pageref*{def:indeterminate}}\\\addlinespace[6pt]
+
+$\mathbb Q_7,\mathbb Z_7,\mathbb Z_7^\times$ &
+\leavevmode\hypertarget{nt-adic}{Field of $7$-adic numbers}, its valuation
+ring and the group of units of that ring &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:adic]{page~\pageref*{def:adic}}\\\addlinespace[6pt]
+
+$g,g',a,j,h$ &
+\leavevmode\hypertarget{nt-lifting}{Polynomial over $\mathbb Z_7$}, formal
+derivative, approximate root, precision exponent $j\ge1$
+and correction residue modulo $7$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:lifting]{page~\pageref*{def:lifting}}\\\addlinespace[6pt]
+
+$\mathbb F_7$ &
+\leavevmode\hypertarget{nt-residue-field}{Residue field} of seven elements &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:residue-field]{page~\pageref*{def:residue-field}}\\\addlinespace[6pt]
+
+$R$ &
+\leavevmode\hypertarget{nt-reduction}{Reduction of the conjugated matrix}
+$S$ at $t\equiv3\pmod7$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:reduction]{page~\pageref*{def:reduction}}\\\addlinespace[6pt]
+
+$I,f,b$,\newline $z^2,z^3,z^4,z^5$ &
+\leavevmode\hypertarget{nt-polys}{Identity matrix}, two characteristic
+polynomials over the residue field and powers of their variable &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:polys]{page~\pageref*{def:polys}}\\\addlinespace[6pt]
+
+$a=z-1$ &
+\leavevmode\hypertarget{nt-shift}{Shifted variable} in the expansion of
+the first determinant &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:shift]{page~\pageref*{def:shift}}\\\addlinespace[6pt]
+
+$z^{49}$ &
+\leavevmode\hypertarget{nt-power49}{Forty-ninth power} of the variable
+in the irreducibility check &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:power49]{page~\pageref*{def:power49}}\\\addlinespace[6pt]
+
+$\mathbb F_{49}$ &
+\leavevmode\hypertarget{nt-extension-field}{Field of $49$ elements}
+containing $\mathbb F_7$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:extension-field]{page~\pageref*{def:extension-field}}\\\addlinespace[6pt]
+
+$F$ &
+\leavevmode\hypertarget{nt-extension}{Extension field}
+$K(\beta,\gamma,\delta)$ in the degree argument &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:extension]{page~\pageref*{def:extension}}\\\addlinespace[6pt]
+
+$\alpha^q,\mathbb C$ &
+\leavevmode\hypertarget{nt-powers}{Positive integer power} of the Perron
+root $\alpha$ and the field of complex numbers &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:powers]{page~\pageref*{def:powers}}\\\addlinespace[6pt]
+
+$p,q$ &
+\leavevmode\hypertarget{nt-rational}{Positive integer numerator and
+denominator} in the assumed rational representation of $A/|B|$ &
+\hyperref[sec:growth]{Section~\ref*{sec:growth}} &
+\hyperref[def:rational]{page~\pageref*{def:rational}}\\\addlinespace[6pt]
+
+$L$ &
+\leavevmode\hypertarget{nt-chambers}{Fixed integer spacing} $L\ge2$ of
+consecutive ports in each chamber, measured in row pitches &
+\hyperref[sec:chambers]{Section~\ref*{sec:chambers}} &
+\hyperref[def:chambers]{page~\pageref*{def:chambers}}\\\addlinespace[6pt]
+
+Connector &
+\leavevmode\hypertarget{nt-connectors}{One of three vertical edges}
+at each chamber interface of a nonempty channel &
+\hyperref[sec:chambers]{Section~\ref*{sec:chambers}} &
+\hyperref[def:connectors]{page~\pageref*{def:connectors}}\\\addlinespace[6pt]
+
+$M_I,M_I(w)$ &
+\leavevmode\hypertarget{nt-family-transfer}{Transfer for $a=|I|$ paths}
+and its ordered channel product &
+\hyperref[sec:chambers]{Section~\ref*{sec:chambers}} &
+\hyperref[def:functionals]{page~\pageref*{def:functionals}}\\\addlinespace[6pt]
+
+$\ell_I(L),r_I(L)$ &
+\leavevmode\hypertarget{nt-vectors}{Lower chamber input weights} and upper
+chamber completion weights, independent of the channel word &
+\hyperref[sec:chambers]{Section~\ref*{sec:chambers}} &
+\hyperref[lem:functionals]{page~\pageref*{lem:functionals}}\\\addlinespace[6pt]
+
+$m,n,w_{m,n}$ &
+\leavevmode\hypertarget{nt-balanced}{Positive integer parameters} and
+balanced channel word $+^m-^m(+-)^n$ of length $2m+2n$ &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:balanced]{page~\pageref*{def:balanced}}\\\addlinespace[6pt]
+
+$M^m$ &
+\leavevmode\hypertarget{nt-matrix-powers}{Matrix power} for the initial
+run of positive bands in the balanced word &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[eq:word]{page~\pageref*{eq:word}}\\\addlinespace[6pt]
+
+$D,\Pi_D$ &
+\leavevmode\hypertarget{nt-projections}{Primitive nonnegative matrix} and
+its strictly positive rank-one Perron projection &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:projections]{page~\pageref*{def:projections}}\\\addlinespace[6pt]
+
+$\Pi_M,\Pi_{JMJ},\Pi_{MJ}$ &
+\leavevmode\hypertarget{nt-projection-product}{Perron projections} for the
+three matrix factors in the balanced word, in product order &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:projection-product]{page~\pageref*{def:projection-product}}\\\addlinespace[6pt]
+
+$C_I(L),C_i(L)$,\newline
+$C_{ij}(L),C_{012}(L)$ &
+\leavevmode\hypertarget{nt-constants}{Positive chamber contractions}
+for selected families, with an exact three-path factor &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:constants]{page~\pageref*{def:constants}}\\\addlinespace[6pt]
+
+$C(L)$ &
+\leavevmode\hypertarget{nt-constant-ratio}{Quotient of chamber constants}
+in the fixed-spacing asymptotic formula &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:constant-ratio]{page~\pageref*{def:constant-ratio}}\\\addlinespace[6pt]
+
+$o_L(1)$ &
+\leavevmode\hypertarget{nt-error}{Quantity tending to zero} as both
+channel parameters tend to infinity at fixed $L$ &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:error]{page~\pageref*{def:error}}\\\addlinespace[6pt]
+
+$\theta,c,\varepsilon,N$ &
+\leavevmode\hypertarget{nt-density}{Positive irrational step}, real
+target, positive tolerance and positive integer lower bound
+in the density lemma &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:density]{page~\pageref*{def:density}}\\\addlinespace[6pt]
+
+$h,j,\eta$ &
+\leavevmode\hypertarget{nt-step}{Positive integer increment}, integer
+offset and signed step $\eta=h\theta-j$ modulo one &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:step]{page~\pageref*{def:step}}\\\addlinespace[6pt]
+
+$m_0,k$ &
+\leavevmode\hypertarget{nt-start}{Starting integer} and nonnegative
+number of additions in $m=m_0+kh$ &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:start]{page~\pageref*{def:start}}\\\addlinespace[6pt]
+
+$L^2$ &
+\leavevmode\hypertarget{nt-spacing-square}{Square of the port spacing}
+used as a lower bound for both channel parameters &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:spacing-square]{page~\pageref*{def:spacing-square}}\\\addlinespace[6pt]
+
+$\theta=A/|B|$ &
+\leavevmode\hypertarget{nt-theta}{Positive irrational growth ratio}
+used to prescribe a finite positive limit &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:theta]{page~\pageref*{def:theta}}\\\addlinespace[6pt]
+
+$k,k^2$ &
+\leavevmode\hypertarget{nt-endpoints}{Positive integer parameter} and
+its square, taken in opposite orders for the two endpoint limits &
+\hyperref[sec:limit]{Section~\ref*{sec:limit}} &
+\hyperref[def:endpoints]{page~\pageref*{def:endpoints}}\\\addlinespace[6pt]
+
+\end{longtable}
+}
+
+\end{document}

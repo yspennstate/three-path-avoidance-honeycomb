@@ -1,0 +1,337 @@
+{
+  "labels": {
+    "def:adic": [
+      "3",
+      "6",
+      "section*.31"
+    ],
+    "def:balanced": [
+      "5",
+      "10",
+      "section*.45"
+    ],
+    "def:band": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "def:base-field": [
+      "3",
+      "6",
+      "section*.28"
+    ],
+    "def:chambers": [
+      "4",
+      "8",
+      "section*.42"
+    ],
+    "def:comparison": [
+      "3",
+      "5",
+      "section*.26"
+    ],
+    "def:connectors": [
+      "4",
+      "8",
+      "section*.43"
+    ],
+    "def:constant-ratio": [
+      "5",
+      "10",
+      "section*.49"
+    ],
+    "def:constants": [
+      "5",
+      "10",
+      "section*.48"
+    ],
+    "def:cut": [
+      "2",
+      "3",
+      "section*.17"
+    ],
+    "def:density": [
+      "10",
+      "10",
+      "section*.51"
+    ],
+    "def:diagonal": [
+      "3",
+      "6",
+      "section*.29"
+    ],
+    "def:domain": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:embedding": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:endpoints": [
+      "5",
+      "11",
+      "section*.56"
+    ],
+    "def:error": [
+      "5",
+      "10",
+      "section*.50"
+    ],
+    "def:extension": [
+      "3",
+      "7",
+      "section*.39"
+    ],
+    "def:extension-field": [
+      "3",
+      "7",
+      "section*.38"
+    ],
+    "def:functionals": [
+      "4",
+      "9",
+      "section*.44"
+    ],
+    "def:indeterminate": [
+      "3",
+      "6",
+      "section*.30"
+    ],
+    "def:lattice": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:lifting": [
+      "3",
+      "6",
+      "section*.32"
+    ],
+    "def:line": [
+      "2",
+      "4",
+      "section*.19"
+    ],
+    "def:logs": [
+      "3",
+      "5",
+      "section*.27"
+    ],
+    "def:masses": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:orientations": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "def:pair-roots": [
+      "3",
+      "5",
+      "section*.24"
+    ],
+    "def:paths": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:pin": [
+      "2",
+      "3",
+      "section*.16"
+    ],
+    "def:polys": [
+      "3",
+      "6",
+      "section*.35"
+    ],
+    "def:port": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:ports": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:power49": [
+      "3",
+      "7",
+      "section*.37"
+    ],
+    "def:powers": [
+      "3",
+      "7",
+      "section*.40"
+    ],
+    "def:primitive": [
+      "3",
+      "5",
+      "section*.25"
+    ],
+    "def:probabilities": [
+      "1",
+      "2",
+      "section*.10"
+    ],
+    "def:product": [
+      "2",
+      "5",
+      "section*.21"
+    ],
+    "def:projection-product": [
+      "5",
+      "10",
+      "section*.47"
+    ],
+    "def:projections": [
+      "5",
+      "10",
+      "section*.46"
+    ],
+    "def:rational": [
+      "3",
+      "7",
+      "section*.41"
+    ],
+    "def:reduction": [
+      "3",
+      "6",
+      "section*.34"
+    ],
+    "def:reflection": [
+      "2",
+      "5",
+      "section*.20"
+    ],
+    "def:residue-field": [
+      "3",
+      "6",
+      "section*.33"
+    ],
+    "def:roots": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "def:separator": [
+      "1",
+      "2",
+      "section*.11"
+    ],
+    "def:shift": [
+      "3",
+      "6",
+      "section*.36"
+    ],
+    "def:single-roots": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "def:spacing": [
+      "1",
+      "2",
+      "section*.12"
+    ],
+    "def:spacing-square": [
+      "5",
+      "11",
+      "section*.54"
+    ],
+    "def:start": [
+      "5",
+      "11",
+      "section*.53"
+    ],
+    "def:step": [
+      "5",
+      "11",
+      "section*.52"
+    ],
+    "def:subscripts": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:theta": [
+      "5",
+      "11",
+      "section*.55"
+    ],
+    "def:transfers": [
+      "2",
+      "4",
+      "section*.18"
+    ],
+    "def:weights": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:word": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "eq:quotient": [
+      "1",
+      "2",
+      "equation.1"
+    ],
+    "eq:transfers": [
+      "2",
+      "4",
+      "equation.2"
+    ],
+    "eq:word": [
+      "5",
+      "10",
+      "equation.5"
+    ],
+    "lem:functionals": [
+      "8",
+      "9",
+      "theorem.8"
+    ],
+    "sec:bands": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:chambers": [
+      "4",
+      "8",
+      "section.4"
+    ],
+    "sec:growth": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:limit": [
+      "5",
+      "10",
+      "section.5"
+    ],
+    "thm:main": [
+      "1",
+      "2",
+      "theorem.1"
+    ]
+  },
+  "pdf": "fe477cae555c74b201fdf547db1be0a9ee44b55e9a343176bcee87dddc676448",
+  "source": "caa4dc4dd05463041d4b3bf9f08fd54a4cdd33f123240ee521c7d491092638c8",
+  "version": "1.0"
+}
